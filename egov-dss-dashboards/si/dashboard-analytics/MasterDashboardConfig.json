@@ -12,32 +12,17 @@
           "name": "DSS_SI_ITN_TAB_OVERVIEW",
           "vizArray": [
             {
-              "id": 3001,
-              "name": "DSS_SI_ITN_V_CARDS_REGISTRATION",
-              "label": "DSS_SI_ITN_V_CARDS_REGISTRATION",
-              "vizType": "stacked-collection",
+              "id": 3006,
+              "name": "DSS_ITN_V_L1_REGISTRATION",
+              "label": "DSS_ITN_V_L1_REGISTRATION",
+              "vizType": "cards-list",
               "noUnit": true,
               "isCollapsible": false,
+              "showHeader": "center",
               "charts": [
                 {
-                  "id": "siItnRegHhTotal",
-                  "name": "DSS_SI_ITN_REG_HH_TOTAL",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "siItnRegHhTargetN",
-                  "name": "DSS_SI_ITN_REG_HH_TARGET_N",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "siItnRegHhCoverageN",
-                  "name": "DSS_SI_ITN_REG_HH_COVERAGE_N",
+                  "id": "siItnL1RegTiles",
+                  "name": "DSS_ITN_L1_REG_TILES",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
@@ -46,108 +31,16 @@
               ]
             },
             {
-              "id": 3002,
-              "name": "DSS_SI_ITN_V_CARDS_DISTRIBUTION",
-              "label": "DSS_SI_ITN_V_CARDS_DISTRIBUTION",
-              "vizType": "stacked-collection",
+              "id": 3007,
+              "name": "DSS_ITN_V_L1_POPULATION",
+              "label": "DSS_ITN_V_L1_POPULATION",
+              "vizType": "cards-list",
               "noUnit": true,
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnDstServedTotal",
-                  "name": "DSS_SI_ITN_DST_SERVED_TOTAL",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "siItnDstEligible",
-                  "name": "DSS_SI_ITN_DST_ELIGIBLE",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "siItnDstCoverage",
-                  "name": "DSS_SI_ITN_DST_COVERAGE",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            },
-            {
-              "id": 3003,
-              "name": "DSS_SI_ITN_V_CARDS_NETS",
-              "label": "DSS_SI_ITN_V_CARDS_NETS",
-              "vizType": "stacked-collection",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "siItnDstNetsTotal",
-                  "name": "DSS_SI_ITN_DST_NETS_TOTAL",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "siItnRegItnRequired",
-                  "name": "DSS_SI_ITN_REG_ITN_REQUIRED",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "siItnDstNetsCoverage",
-                  "name": "DSS_SI_ITN_DST_NETS_COVERAGE",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            },
-            {
-              "id": 3004,
-              "name": "DSS_SI_ITN_V_CARDS_POPULATION",
-              "label": "DSS_SI_ITN_V_CARDS_POPULATION",
-              "vizType": "stacked-collection",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "siItnRegPopTotal",
-                  "name": "DSS_SI_ITN_REG_POP_TOTAL",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "siItnDstPopTotal",
-                  "name": "DSS_SI_ITN_DST_POP_TOTAL",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "siItnRegPopTargetN",
-                  "name": "DSS_SI_ITN_REG_POP_TARGET_N",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                },
-                {
-                  "id": "siItnDstPopCoverageN",
-                  "name": "DSS_SI_ITN_DST_POP_COVERAGE_N",
+                  "id": "siItnL1PopTiles",
+                  "name": "DSS_ITN_L1_POP_TILES",
                   "code": "",
                   "chartType": "metric",
                   "filter": "",
@@ -159,6 +52,56 @@
         },
         {
           "row": 2,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
+              "id": 3009,
+              "name": "DSS_ITN_V_L1_LOGISTICS",
+              "label": "DSS_ITN_V_L1_LOGISTICS",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "showHeader": "left",
+              "charts": [
+                {
+                  "id": "siItnL1LogTiles",
+                  "name": "DSS_ITN_L1_LOG_TILES",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
+              "id": 3008,
+              "name": "DSS_ITN_V_L1_DISTRIBUTION",
+              "label": "DSS_ITN_V_L1_DISTRIBUTION",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "showHeader": "left",
+              "charts": [
+                {
+                  "id": "siItnL1DstTiles",
+                  "name": "DSS_ITN_L1_DST_TILES",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 4,
           "name": "DSS_SI_ITN_TAB_OVERVIEW",
           "vizArray": [
             {
