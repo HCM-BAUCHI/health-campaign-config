@@ -145,9 +145,9 @@
                                 }
                             },
                             {
-                                "variable": "label_table_header_mobile_number",
+                                "variable": "label_table_header_bank_account",
                                 "value": {
-                                    "path": "PDF_STATIC_LABEL_BILL_TABLE_MOBILE_NUMBER"
+                                    "path": "PDF_STATIC_LABEL_BILL_TABLE_PAYMENT_PHONE_NUMBER"
                                 },
                                 "type": "label",
                                 "localisation": {
