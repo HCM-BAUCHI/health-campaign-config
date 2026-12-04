@@ -2809,7 +2809,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"aggs\":{\"F_role\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"REGISTRAR\"}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.province.keyword\",\"size\":10},\"aggs\":{\"Registrars assigned\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.userId.keyword\"}}}}}}}}"
       },
@@ -2854,7 +2854,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"aggs\":{\"F_Registrars_assigned\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"REGISTRAR\"}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Registrars assigned\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.userId.keyword\"}}}}}}}}"
       },
@@ -3073,7 +3073,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"aggs\":{\"F_role\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"REGISTRAR\"}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10},\"aggs\":{\"Registrars assigned\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.userId.keyword\"}}}}}}}}"
       },
@@ -3118,7 +3118,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"aggs\":{\"F_role\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"REGISTRAR\"}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.userName.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Assigned\":{\"value_count\":{\"field\":\"Data.userId.keyword\"}}}}}}}}"
       },
@@ -4863,7 +4863,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"aggs\":{\"F_role\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"DISTRIBUTOR\"}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.province.keyword\",\"size\":10},\"aggs\":{\"Distributors assigned\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.userId.keyword\"}}}}}}}}"
       },
@@ -4908,7 +4908,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"aggs\":{\"F_Distributors_assigned\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"DISTRIBUTOR\"}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Distributors assigned\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.userId.keyword\"}}}}}}}}"
       },
@@ -5417,7 +5417,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"aggs\":{\"F_role\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"DISTRIBUTOR\"}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10},\"aggs\":{\"Distributors assigned\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.userId.keyword\"}}}}}}}}"
       },
@@ -5462,7 +5462,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"aggs\":{\"F_role\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"DISTRIBUTOR\"}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.userName.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Assigned\":{\"value_count\":{\"field\":\"Data.userId.keyword\"}}}}}}}}"
       },
@@ -5578,7 +5578,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.userName.keyword\",\"size\":5000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Assigned\":{\"value_count\":{\"field\":\"Data.userId.keyword\"}}}}}}"
       },
@@ -9137,7 +9137,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"size\":0,\"aggs\":{\"reg\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"REGISTRAR\"}},\"aggs\":{\"v\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.userId.keyword\"}}}}}}",
         "key": "staff",
@@ -9526,7 +9526,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-updated-v1",
-        "aggrQuery": "{\"size\":0,\"aggs\":{\"dp\":{\"filter\":{\"bool\":{\"filter\":[{\"exists\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}}],\"must_not\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}}}}",
+        "aggrQuery": "{\"size\":0,\"aggs\":{\"dp\":{\"filter\":{\"bool\":{\"filter\":[{\"exists\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}}],\"must_not\":[{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}}}}",
         "key": "stock",
         "transformData": "linearAggregation",
         "select": {
@@ -9716,7 +9716,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"size\":0,\"aggs\":{\"dst\":{\"filter\":{\"term\":{\"Data.role.keyword\":\"DISTRIBUTOR\"}},\"aggs\":{\"v\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.userId.keyword\"}}}}}}",
         "key": "staff",
@@ -10128,7 +10128,7 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-project-staff-index-v1",
         "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"v\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.userId.keyword\"}}}}",
         "key": "staff",
