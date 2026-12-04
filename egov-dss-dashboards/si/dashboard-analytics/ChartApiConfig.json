@@ -425,7 +425,7 @@
         "dateRefField": "Data.household.clientAuditDetails.createdTime",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
       }
     ]
   },
@@ -447,7 +447,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
       }
     ]
   },
@@ -469,7 +469,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}"
       }
     ]
   },
@@ -492,14 +492,14 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
       }
     ]
   },
@@ -521,7 +521,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}"
       }
     ]
   },
@@ -565,7 +565,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Settlements registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Settlements registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}"
       }
     ]
   },
@@ -595,7 +595,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"W_Settlements_registered_negated\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"v\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"Settlements registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"v\":\"v\"},\"script\":\"params.v * -1\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"W_Settlements_registered_negated\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"v\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"Settlements registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"v\":\"v\"},\"script\":\"params.v * -1\"}}}}}}}}"
       }
     ]
   },
@@ -618,7 +618,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Settlements registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Settlements registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}"
       },
       {
         "module": "COMMON",
@@ -656,7 +656,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Household coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Household coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -694,7 +694,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Household coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Household coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -732,7 +732,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Household coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Household coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -770,7 +770,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Household coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Household coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -803,7 +803,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Household coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Household coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -841,7 +841,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -879,7 +879,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -917,7 +917,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -955,7 +955,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -988,7 +988,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1026,7 +1026,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1064,7 +1064,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1102,7 +1102,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1140,7 +1140,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1173,7 +1173,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1211,7 +1211,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1249,7 +1249,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1287,7 +1287,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1325,7 +1325,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1358,7 +1358,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1396,7 +1396,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Community coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Community coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1434,7 +1434,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Community coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Community coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1472,7 +1472,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Community coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Community coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1505,7 +1505,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Community coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Community coverage %\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1543,7 +1543,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Communities registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Communities registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1581,7 +1581,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Communities registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Communities registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1619,7 +1619,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Communities registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Communities registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1652,7 +1652,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Communities registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Communities registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1689,7 +1689,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"ITNs required\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"ITNs required\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
       }
     ]
   },
@@ -1719,7 +1719,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"ITNs required\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"ITNs required\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
       }
     ]
   },
@@ -1749,7 +1749,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"ITNs required\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"ITNs required\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
       }
     ]
   },
@@ -1779,7 +1779,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"ITNs required\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"ITNs required\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
       }
     ]
   },
@@ -1804,7 +1804,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"ITNs required\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"ITNs required\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}}}"
       }
     ]
   },
@@ -1910,7 +1910,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"Communities registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"h\":\"Households registered\"},\"script\":\"params.h * -1\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"Communities registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"h\":\"Households registered\"},\"script\":\"params.h * -1\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -1931,7 +1931,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"bool\":{\"must\":[{\"bool\":{\"should\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.caregiverConsent.keyword\"}}]}}],\"minimum_should_match\":1}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       }
     ]
   },
@@ -2037,7 +2037,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"Communities registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"h\":\"Households registered\"},\"script\":\"params.h * -1\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"Communities registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"h\":\"Households registered\"},\"script\":\"params.h * -1\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -2058,7 +2058,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"bool\":{\"must\":[{\"bool\":{\"should\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.caregiverConsent.keyword\"}}]}}],\"minimum_should_match\":1}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       }
     ]
   },
@@ -2164,7 +2164,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"Communities registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"h\":\"Households registered\"},\"script\":\"params.h * -1\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"Communities registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"h\":\"Households registered\"},\"script\":\"params.h * -1\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -2185,7 +2185,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"bool\":{\"must\":[{\"bool\":{\"should\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.caregiverConsent.keyword\"}}]}}],\"minimum_should_match\":1}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       }
     ]
   },
@@ -2291,7 +2291,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"Communities registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"h\":\"Households registered\"},\"script\":\"params.h * -1\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"Communities registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"h\":\"Households registered\"},\"script\":\"params.h * -1\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -2312,7 +2312,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"bool\":{\"must\":[{\"bool\":{\"should\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.caregiverConsent.keyword\"}}]}}],\"minimum_should_match\":1}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       }
     ]
   },
@@ -2413,7 +2413,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"Communities registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"h\":\"Households registered\"},\"script\":\"params.h * -1\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}},\"Communities registered\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"h\":\"Households registered\"},\"script\":\"params.h * -1\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -2434,7 +2434,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Closed_households\":{\"filter\":{\"bool\":{\"must\":[{\"bool\":{\"should\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.caregiverConsent.keyword\"}}]}}],\"minimum_should_match\":1}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Closed households\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       }
     ]
   },
@@ -2456,7 +2456,7 @@
         "dateRefField": "Data.household.clientAuditDetails.createdTime",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered per day\":{\"date_histogram\":{\"field\":\"Data.household.clientAuditDetails.createdTime\",\"calendar_interval\":\"day\"},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered per day\":{\"date_histogram\":{\"field\":\"Data.household.clientAuditDetails.createdTime\",\"calendar_interval\":\"day\"},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       }
     ],
     "isCumulative": false,
@@ -2480,7 +2480,7 @@
         "dateRefField": "Data.household.clientAuditDetails.createdTime",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered (cumulative)\":{\"date_histogram\":{\"field\":\"Data.household.clientAuditDetails.createdTime\",\"calendar_interval\":\"day\"},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered (cumulative)\":{\"date_histogram\":{\"field\":\"Data.household.clientAuditDetails.createdTime\",\"calendar_interval\":\"day\"},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       }
     ],
     "isCumulative": true,
@@ -2601,7 +2601,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
       },
       {
         "module": "COMMON",
@@ -2638,7 +2638,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"W_Registered_negated\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"v\":\"v\"},\"script\":\"params.v * -1\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"W_Registered_negated\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"v\":\"v\"},\"script\":\"params.v * -1\"}}}}}}}}"
       }
     ]
   },
@@ -2668,7 +2668,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"W_Registered_negated\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"v\":\"v\"},\"script\":\"params.v * -1\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"W_Registered_negated\":{\"filters\":{\"filters\":{\"all\":{\"match_all\":{}}}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"Registered (negated)\":{\"bucket_script\":{\"buckets_path\":{\"v\":\"v\"},\"script\":\"params.v * -1\"}}}}}}}}"
       }
     ]
   },
@@ -2713,7 +2713,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}"
       },
       {
         "module": "COMMON",
@@ -2743,7 +2743,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Population registered\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}"
       },
       {
         "module": "COMMON",
@@ -2773,7 +2773,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -2991,7 +2991,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
       },
       {
         "module": "COMMON",
@@ -3028,7 +3028,7 @@
     "chartName": "DSS_SI_ITN_REG_COVERAGE_BY_AREA_D",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "none",
+    "drillChart": "siItnRegCoverageByAreaPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -3041,20 +3041,135 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-project-index-v1",
         "aggrQuery": "{\"aggs\":{\"F_Household_target\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.targetType.keyword\":\"HOUSEHOLD\"}},{\"exists\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\"}}],\"must_not\":[{\"exists\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\"}}]}},\"aggs\":{\"Household target\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.overallTarget\"}}}}}}}}"
       }
     ],
     "isCumulative": false,
-    "sort": "sortKeyAsc"
+    "sort": "sortKeyAsc",
+    "filterKeys": [
+      {
+        "key": "chiefdom",
+        "column": "Chiefdom"
+      }
+    ]
+  },
+  "siItnRegCoverageByAreaPhu": {
+    "chartName": "DSS_ITN_REG_COVERAGE_BY_AREA_PHU",
+    "chartType": "line",
+    "valueType": "number",
+    "drillChart": "siItnRegCoverageByAreaDp",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "Households registered",
+      "Household target"
+    ],
+    "insight": {},
+    "_comment": "KPI REG-03: registered vs target by area; bars by phu, drills to distributionPoint",
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-project-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Household_target\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.targetType.keyword\":\"HOUSEHOLD\"}},{\"exists\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\"}}],\"must_not\":[{\"exists\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\"}}]}},\"aggs\":{\"Household target\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.overallTarget\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "sort": "sortKeyAsc",
+    "filterKeys": [
+      {
+        "key": "phu",
+        "column": "Phu"
+      }
+    ]
+  },
+  "siItnRegCoverageByAreaDp": {
+    "chartName": "DSS_ITN_REG_COVERAGE_BY_AREA_DP",
+    "chartType": "line",
+    "valueType": "number",
+    "drillChart": "siItnRegCoverageByAreaCommunity",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "Households registered",
+      "Household target"
+    ],
+    "insight": {},
+    "_comment": "KPI REG-03: registered vs target by area; bars by distributionPoint, drills to community",
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-project-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Household_target\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.targetType.keyword\":\"HOUSEHOLD\"}},{\"exists\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\"}}],\"must_not\":[{\"exists\":{\"field\":\"Data.boundaryHierarchy.community.keyword\"}}]}},\"aggs\":{\"Household target\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.overallTarget\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "sort": "sortKeyAsc",
+    "filterKeys": [
+      {
+        "key": "distributionPoint",
+        "column": "Dp"
+      }
+    ]
+  },
+  "siItnRegCoverageByAreaCommunity": {
+    "chartName": "DSS_ITN_REG_COVERAGE_BY_AREA_COMMUNITY",
+    "chartType": "line",
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "Households registered",
+      "Household target"
+    ],
+    "insight": {},
+    "_comment": "KPI REG-03: registered vs target by area; bars by community",
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-project-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Household_target\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.targetType.keyword\":\"HOUSEHOLD\"}},{\"exists\":{\"field\":\"Data.boundaryHierarchy.community.keyword\"}}],\"must_not\":[]}},\"aggs\":{\"Household target\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"sum\":{\"field\":\"Data.overallTarget\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "sort": "sortKeyAsc",
+    "filterKeys": []
   },
   "siItnRegRegistrarSyncD": {
     "chartName": "DSS_SI_ITN_REG_REGISTRAR_SYNC_D",
@@ -4389,25 +4504,17 @@
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
-      "Households registered",
-      "Closed households (negated)"
+      "Households registered"
     ],
     "insight": {},
-    "_comment": "KPI DST-01: registered − closed",
+    "_comment": "KPI DST-01: eligible = households registered with caregiver consent not FALSE",
     "queries": [
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "si-project-task-index-v1",
-        "aggrQuery": "{\"aggs\":{\"W_Closed_households_negated\":{\"filters\":{\"filters\":{\"all\":{\"bool\":{\"must\":[{\"term\":{\"Data.role.keyword\":\"REGISTRAR\"}},{\"term\":{\"Data.administrationStatus.keyword\":\"CLOSED_HOUSEHOLD\"}}]}}}},\"aggs\":{\"v\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.projectBeneficiaryClientReferenceId.keyword\"}},\"Closed households (negated)\":{\"bucket_script\":{\"buckets_path\":{\"v\":\"v\"},\"script\":\"params.v * -1\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
       }
     ]
   },
@@ -4437,7 +4544,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
       }
     ]
   },
@@ -4511,7 +4618,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_ITNs_required\":{\"filter\":{\"wildcard\":{\"Data.additionalDetails.identifiers.keyword\":\"UNIQUE_BENEFICIARY_ID*\"}},\"aggs\":{\"ITNs required\":{\"sum\":{\"script\":{\"source\":\"int m = doc['Data.household.memberCount'].size() == 0 ? 0 : (int) doc['Data.household.memberCount'].value; return Math.min((m + 1) / 2, 3);\"}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_ITNs_required\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"ITNs required\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}"
       }
     ]
   },
@@ -4617,7 +4724,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_registered\":{\"filter\":{\"bool\":{\"must_not\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.province.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_registered\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.province.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -4733,7 +4840,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       }
     ],
     "isCumulative": false,
@@ -4769,7 +4876,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -4977,7 +5084,7 @@
     "chartName": "DSS_SI_ITN_DST_COVERAGE_BY_AREA_D",
     "chartType": "line",
     "valueType": "number",
-    "drillChart": "none",
+    "drillChart": "siItnDstCoverageByAreaPhu",
     "documentType": "_doc",
     "action": "",
     "aggregationPaths": [
@@ -4990,20 +5097,135 @@
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-project-task-index-v1",
         "aggrQuery": "{\"aggs\":{\"F_Households_served\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.role.keyword\":\"DISTRIBUTOR\"}},{\"term\":{\"Data.administrationStatus.keyword\":\"ADMINISTRATION_SUCCESS\"}},{\"term\":{\"Data.isDelivered\":true}}]}},\"aggs\":{\"Households served\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.projectBeneficiaryClientReferenceId.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       }
     ],
     "isCumulative": false,
-    "sort": "sortKeyAsc"
+    "sort": "sortKeyAsc",
+    "filterKeys": [
+      {
+        "key": "chiefdom",
+        "column": "Chiefdom"
+      }
+    ]
+  },
+  "siItnDstCoverageByAreaPhu": {
+    "chartName": "DSS_ITN_DST_COVERAGE_BY_AREA_PHU",
+    "chartType": "line",
+    "valueType": "number",
+    "drillChart": "siItnDstCoverageByAreaDp",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "Households served",
+      "Households registered"
+    ],
+    "insight": {},
+    "_comment": "KPI DST-02/03: served vs registered by area; bars by phu, drills to distributionPoint",
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-project-task-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Households_served\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.role.keyword\":\"DISTRIBUTOR\"}},{\"term\":{\"Data.administrationStatus.keyword\":\"ADMINISTRATION_SUCCESS\"}},{\"term\":{\"Data.isDelivered\":true}}]}},\"aggs\":{\"Households served\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.projectBeneficiaryClientReferenceId.keyword\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "sort": "sortKeyAsc",
+    "filterKeys": [
+      {
+        "key": "phu",
+        "column": "Phu"
+      }
+    ]
+  },
+  "siItnDstCoverageByAreaDp": {
+    "chartName": "DSS_ITN_DST_COVERAGE_BY_AREA_DP",
+    "chartType": "line",
+    "valueType": "number",
+    "drillChart": "siItnDstCoverageByAreaCommunity",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "Households served",
+      "Households registered"
+    ],
+    "insight": {},
+    "_comment": "KPI DST-02/03: served vs registered by area; bars by distributionPoint, drills to community",
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-project-task-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Households_served\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.role.keyword\":\"DISTRIBUTOR\"}},{\"term\":{\"Data.administrationStatus.keyword\":\"ADMINISTRATION_SUCCESS\"}},{\"term\":{\"Data.isDelivered\":true}}]}},\"aggs\":{\"Households served\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.projectBeneficiaryClientReferenceId.keyword\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "sort": "sortKeyAsc",
+    "filterKeys": [
+      {
+        "key": "distributionPoint",
+        "column": "Dp"
+      }
+    ]
+  },
+  "siItnDstCoverageByAreaCommunity": {
+    "chartName": "DSS_ITN_DST_COVERAGE_BY_AREA_COMMUNITY",
+    "chartType": "line",
+    "valueType": "number",
+    "drillChart": "none",
+    "documentType": "_doc",
+    "action": "",
+    "aggregationPaths": [
+      "Households served",
+      "Households registered"
+    ],
+    "insight": {},
+    "_comment": "KPI DST-02/03: served vs registered by area; bars by community",
+    "queries": [
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-project-task-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Households_served\":{\"filter\":{\"bool\":{\"must\":[{\"term\":{\"Data.role.keyword\":\"DISTRIBUTOR\"}},{\"term\":{\"Data.administrationStatus.keyword\":\"ADMINISTRATION_SUCCESS\"}},{\"term\":{\"Data.isDelivered\":true}}]}},\"aggs\":{\"Households served\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.projectBeneficiaryClientReferenceId.keyword\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
+        "indexName": "si-household-index-v1",
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"Households registered\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"count\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+      }
+    ],
+    "isCumulative": false,
+    "sort": "sortKeyAsc",
+    "filterKeys": []
   },
   "siItnDstSummaryD": {
     "chartName": "DSS_SI_ITN_DST_SUMMARY_D",
@@ -5029,7 +5251,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5129,7 +5351,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.phu.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5229,7 +5451,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -5329,7 +5551,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\",\"chiefdom\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"phu\":\"Data.boundaryHierarchy.phu.keyword\",\"distributionPoint\":\"Data.boundaryHierarchy.distributionPoint.keyword\",\"community\":\"Data.boundaryHierarchy.community.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.caregiverConsent.keyword\":\"FALSE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F_Consented_households\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.community.keyword\",\"size\":10000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Households registered\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -9099,7 +9321,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"size\":0,\"aggs\":{\"reg\":{\"filter\":{\"bool\":{\"must_not\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}}]}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}},\"users\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.household.clientAuditDetails.createdBy.keyword\"}},\"comm\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"refused\":{\"filter\":{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}",
+        "aggrQuery": "{\"size\":0,\"aggs\":{\"reg\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}},\"users\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.household.clientAuditDetails.createdBy.keyword\"}},\"comm\":{\"cardinality\":{\"precision_threshold\":40000,\"field\":\"Data.boundaryHierarchyCode.community.keyword\"}},\"refused\":{\"filter\":{\"bool\":{\"should\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.caregiverConsent.keyword\"}}]}}],\"minimum_should_match\":1}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}",
         "key": "hh",
         "transformData": "linearAggregation",
         "select": {
@@ -9114,7 +9336,7 @@
         "dateRefField": "Data.household.clientAuditDetails.createdTime",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"size\":0,\"aggs\":{\"today\":{\"filter\":{\"bool\":{\"must_not\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}}]}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}",
+        "aggrQuery": "{\"size\":0,\"aggs\":{\"today\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}}}}}}",
         "key": "hhToday",
         "transformData": "linearAggregation",
         "select": {
@@ -9364,7 +9586,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"size\":0,\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"bool\":{\"must_not\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}}]}}}},\"aggs\":{\"hh\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"hhsize\":{\"stats\":{\"field\":\"Data.household.memberCount\"}},\"children\":{\"sum\":{\"field\":\"Data.additionalDetails.childrenCount\"}},\"pregnant\":{\"sum\":{\"field\":\"Data.additionalDetails.pregnantWomenCount\"}},\"size_avg\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"hhsize.avg\"},\"script\":\"Math.round(params.a * 10.0) / 10.0\"}},\"children_per_hh\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"children\",\"b\":\"hh\"},\"script\":\"params.b > 0 ? Math.round(params.a * 100.0 / params.b) / 100.0 : 0\"}},\"pregnant_per_hh\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"pregnant\",\"b\":\"hh\"},\"script\":\"params.b > 0 ? Math.round(params.a * 100.0 / params.b) / 100.0 : 0\"}}}}}}",
+        "aggrQuery": "{\"size\":0,\"aggs\":{\"all\":{\"filters\":{\"filters\":{\"all\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}}}},\"aggs\":{\"hh\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"hhsize\":{\"stats\":{\"field\":\"Data.household.memberCount\"}},\"children\":{\"sum\":{\"field\":\"Data.additionalDetails.childrenCount\"}},\"pregnant\":{\"sum\":{\"field\":\"Data.additionalDetails.pregnantWomenCount\"}},\"size_avg\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"hhsize.avg\"},\"script\":\"Math.round(params.a * 10.0) / 10.0\"}},\"children_per_hh\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"children\",\"b\":\"hh\"},\"script\":\"params.b > 0 ? Math.round(params.a * 100.0 / params.b) / 100.0 : 0\"}},\"pregnant_per_hh\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"pregnant\",\"b\":\"hh\"},\"script\":\"params.b > 0 ? Math.round(params.a * 100.0 / params.b) / 100.0 : 0\"}}}}}}",
         "key": "hh",
         "transformData": "linearAggregation",
         "select": {
@@ -9513,7 +9735,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"size\":0,\"aggs\":{\"reg\":{\"filter\":{\"bool\":{\"must_not\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}}]}},\"aggs\":{\"hh\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"itn\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}",
+        "aggrQuery": "{\"size\":0,\"aggs\":{\"reg\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"hh\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"itn\":{\"sum\":{\"field\":\"Data.additionalDetails.requiredBednets\"}}}}}}",
         "key": "hh",
         "transformData": "linearAggregation",
         "select": {
@@ -9530,7 +9752,21 @@
         "key": "stock",
         "transformData": "linearAggregation",
         "select": {
-          "l1_log_itn_delivered_dp": "dp.q.value"
+          "l1_log_itn_received_dp": "dp.q.value"
+        }
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "si-stock-index-v1",
+        "aggrQuery": "{\"size\":0,\"aggs\":{\"excess\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"EXCESS\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}},\"less\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"LESS\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}},\"returned\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"RETURNED\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}",
+        "key": "adj",
+        "transformData": "linearAggregation",
+        "select": {
+          "l1_log_itn_excess": "excess.q.value",
+          "l1_log_itn_less": "less.q.value",
+          "l1_log_itn_returned": "returned.q.value"
         }
       },
       {
@@ -9549,6 +9785,10 @@
     "aggregationPaths": [
       "l1_log_itn_required",
       "l1_log_hh_registered",
+      "l1_log_itn_received_dp",
+      "l1_log_itn_excess",
+      "l1_log_itn_less",
+      "l1_log_itn_returned",
       "l1_log_itn_delivered_dp",
       "l1_log_itn_delivered_pct",
       "l1_log_itn_remaining",
@@ -9574,6 +9814,10 @@
         "valuePath": "l1_log_itn_delivered_dp",
         "valueType": "NUMBER",
         "descriptionParams": {
+          "received": "l1_log_itn_received_dp",
+          "excess": "l1_log_itn_excess",
+          "returned": "l1_log_itn_returned",
+          "loss": "l1_log_itn_less",
           "pct": "l1_log_itn_delivered_pct",
           "colorRules": [
             {
@@ -9652,7 +9896,7 @@
     "insight": {},
     "hideInsights": true,
     "hideHeaderDenomination": true,
-    "_comment": "Level-one logistics cards (cards-list)",
+    "_comment": "Level-one logistics cards (cards-list). Delivered to DPs = received at DP (stock-updated, STAFF<-non-STAFF, ISSUED/ACCEPTED, actualQuantityReceived) + EXCESS - LESS - RETURNED (stock-index-v1, facilityType STAFF, physicalCount)",
     "merges": [
       {
         "mergeType": "linear",
@@ -9661,10 +9905,13 @@
         "datasets": [],
         "outputMappings": [
           {
-            "l1_log_itn_delivered_pct": "multiply(divide(l1_log_itn_delivered_dp, l1_log_itn_required), 100)"
+            "l1_log_itn_delivered_dp": "subtract(subtract(add(l1_log_itn_received_dp, l1_log_itn_excess), l1_log_itn_less), l1_log_itn_returned)"
           },
           {
-            "l1_log_itn_remaining": "subtract(l1_log_itn_delivered_dp, l1_log_itn_distributed)"
+            "l1_log_itn_delivered_pct": "multiply(divide(subtract(subtract(add(l1_log_itn_received_dp, l1_log_itn_excess), l1_log_itn_less), l1_log_itn_returned), l1_log_itn_required), 100)"
+          },
+          {
+            "l1_log_itn_remaining": "subtract(subtract(subtract(add(l1_log_itn_received_dp, l1_log_itn_excess), l1_log_itn_less), l1_log_itn_returned), l1_log_itn_distributed)"
           }
         ]
       }
@@ -9705,7 +9952,7 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-household-index-v1",
-        "aggrQuery": "{\"size\":0,\"aggs\":{\"reg\":{\"filter\":{\"bool\":{\"must_not\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"FALSE\",\"false\"]}}]}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"pop\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}",
+        "aggrQuery": "{\"size\":0,\"aggs\":{\"reg\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.caregiverConsent.keyword\":[\"TRUE\",\"true\"]}}]}},\"aggs\":{\"v\":{\"value_count\":{\"field\":\"Data.household.id.keyword\"}},\"pop\":{\"sum\":{\"field\":\"Data.household.memberCount\"}}}}}}",
         "key": "hh",
         "transformData": "linearAggregation",
         "select": {
