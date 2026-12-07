@@ -7627,11 +7627,24 @@
         "select": {
           "adm": "adm.q.value"
         }
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\"}",
+        "indexName": "si-stock-index-updated-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all_iss_country_rcv\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"term\":{\"Data.facilityType.keyword\":\"District Facility\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}}}}",
+        "key": "country_received",
+        "transformData": "linearAggregation",
+        "select": {
+          "all_iss_country_rcv": "all_iss_country_rcv.q.value"
+        }
       }
     ],
     "aggregationPaths": [
       "all_iss_country",
       "all_iss_country_acc",
+      "all_iss_country_rcv",
       "all_iss_country_pct",
       "adm",
       "stock_below_district",
@@ -7652,7 +7665,7 @@
       {
         "id": "stk_received_from_country",
         "labelKey": "DSS_SI_ITN_TILE_STK_RECEIVED_FROM_COUNTRY",
-        "valuePath": "all_iss_country_acc",
+        "valuePath": "all_iss_country_rcv",
         "valueType": "NUMBER",
         "descriptionParams": {
           "pct": "all_iss_country_pct"
