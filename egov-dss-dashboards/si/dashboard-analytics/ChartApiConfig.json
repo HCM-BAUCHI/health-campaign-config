@@ -7633,11 +7633,12 @@
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\"}",
         "indexName": "si-stock-index-updated-v1",
-        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all_iss_country_rcv\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"term\":{\"Data.facilityType.keyword\":\"District Facility\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}}}}",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all_iss_country_rcv\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"term\":{\"Data.facilityType.keyword\":\"District Facility\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Regional Facility\"}}]}},\"aggs\":{\"actual\":{\"filter\":{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}},\"full\":{\"filter\":{\"bool\":{\"must_not\":[{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}",
         "key": "country_received",
         "transformData": "linearAggregation",
         "select": {
-          "all_iss_country_rcv": "all_iss_country_rcv.q.value"
+          "all_iss_country_rcv_actual": "all_iss_country_rcv.actual.q.value",
+          "all_iss_country_rcv_full": "all_iss_country_rcv.full.q.value"
         }
       }
     ],
@@ -7645,7 +7646,7 @@
       "all_iss_country",
       "all_iss_country_acc",
       "all_iss_country_rcv",
-      "all_iss_country_pct",
+      "all_iss_country_rcv_pct",
       "adm",
       "stock_below_district",
       "lossdmg_all"
@@ -7668,7 +7669,7 @@
         "valuePath": "all_iss_country_rcv",
         "valueType": "NUMBER",
         "descriptionParams": {
-          "pct": "all_iss_country_pct"
+          "pct": "all_iss_country_rcv_pct"
         },
         "colorRules": {
           "type": "constant",
@@ -7755,6 +7756,12 @@
           },
           {
             "all_iss_country": "add(add(all_iss_country_acc, all_iss_country_transit), all_iss_country_rej)"
+          },
+          {
+            "all_iss_country_rcv": "add(all_iss_country_rcv_actual, all_iss_country_rcv_full)"
+          },
+          {
+            "all_iss_country_rcv_pct": "multiply(divide(add(all_iss_country_rcv_actual, all_iss_country_rcv_full), add(add(all_iss_country_acc, all_iss_country_transit), all_iss_country_rej)), 100)"
           }
         ]
       }
@@ -7787,14 +7794,27 @@
           "all_ret_phu_acc": "all.buckets.all.all_ret_phu_acc.q.value",
           "all_iss_country_pct": "all.buckets.all.all_iss_country_pct.value"
         }
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\"}",
+        "indexName": "si-stock-index-updated-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"all_iss_country_rcv\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"term\":{\"Data.facilityType.keyword\":\"District Facility\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Regional Facility\"}}]}},\"aggs\":{\"actual\":{\"filter\":{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}},\"full\":{\"filter\":{\"bool\":{\"must_not\":[{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}",
+        "key": "country_received",
+        "transformData": "linearAggregation",
+        "select": {
+          "all_iss_country_rcv_actual": "all_iss_country_rcv.actual.q.value",
+          "all_iss_country_rcv_full": "all_iss_country_rcv.full.q.value"
+        }
       }
     ],
     "aggregationPaths": [
       "all_iss_country",
       "all_iss_country_acc",
-      "all_iss_country_pct",
+      "all_iss_country_rcv",
+      "all_iss_country_rcv_pct",
       "all_iss_country_transit",
-      "all_iss_country_rej",
       "all_ret_district",
       "all_ret_district_acc",
       "all_ret_district_transit",
@@ -7815,10 +7835,10 @@
       {
         "id": "stk_country_accepted",
         "labelKey": "DSS_SI_ITN_TILE_STK_COUNTRY_ACCEPTED",
-        "valuePath": "all_iss_country_acc",
+        "valuePath": "all_iss_country_rcv",
         "valueType": "NUMBER",
         "descriptionParams": {
-          "pct": "all_iss_country_pct"
+          "pct": "all_iss_country_rcv_pct"
         },
         "colorRules": {
           "type": "constant",
@@ -7834,27 +7854,6 @@
         "colorRules": {
           "type": "range",
           "valuePath": "all_iss_country_transit",
-          "ranges": [
-            {
-              "gt": 0,
-              "color": "#C84C0E"
-            },
-            {
-              "lte": 0,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "stk_country_rejected",
-        "labelKey": "DSS_SI_ITN_TILE_STK_COUNTRY_REJECTED",
-        "valuePath": "all_iss_country_rej",
-        "valueType": "NUMBER",
-        "descriptionParams": {},
-        "colorRules": {
-          "type": "range",
-          "valuePath": "all_iss_country_rej",
           "ranges": [
             {
               "gt": 0,
@@ -7906,6 +7905,12 @@
           },
           {
             "all_ret_district": "add(add(all_ret_district_acc, all_ret_district_transit), all_ret_district_rej)"
+          },
+          {
+            "all_iss_country_rcv": "add(all_iss_country_rcv_actual, all_iss_country_rcv_full)"
+          },
+          {
+            "all_iss_country_rcv_pct": "multiply(divide(add(all_iss_country_rcv_actual, all_iss_country_rcv_full), add(add(all_iss_country_acc, all_iss_country_transit), all_iss_country_rej)), 100)"
           }
         ]
       }
@@ -7959,14 +7964,27 @@
           "iss_phu_pct": "all.buckets.all.iss_phu_pct.value",
           "iss_dp_pct": "all.buckets.all.iss_dp_pct.value"
         }
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "si-stock-index-updated-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"iss_district_rcv\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"District Facility\"}}]}},\"aggs\":{\"actual\":{\"filter\":{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}},\"full\":{\"filter\":{\"bool\":{\"must_not\":[{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}",
+        "key": "district_received",
+        "transformData": "linearAggregation",
+        "select": {
+          "iss_district_rcv_actual": "iss_district_rcv.actual.q.value",
+          "iss_district_rcv_full": "iss_district_rcv.full.q.value"
+        }
       }
     ],
     "aggregationPaths": [
       "iss_district",
       "iss_district_acc",
-      "iss_district_pct",
+      "iss_district_rcv",
+      "iss_district_rcv_pct",
       "iss_district_transit",
-      "iss_district_rej",
       "ret_phu",
       "ret_phu_acc",
       "ret_phu_transit",
@@ -7987,10 +8005,10 @@
       {
         "id": "stk_district_accepted",
         "labelKey": "DSS_SI_ITN_TILE_STK_DISTRICT_ACCEPTED",
-        "valuePath": "iss_district_acc",
+        "valuePath": "iss_district_rcv",
         "valueType": "NUMBER",
         "descriptionParams": {
-          "pct": "iss_district_pct"
+          "pct": "iss_district_rcv_pct"
         },
         "colorRules": {
           "type": "constant",
@@ -8006,27 +8024,6 @@
         "colorRules": {
           "type": "range",
           "valuePath": "iss_district_transit",
-          "ranges": [
-            {
-              "gt": 0,
-              "color": "#C84C0E"
-            },
-            {
-              "lte": 0,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "stk_district_rejected",
-        "labelKey": "DSS_SI_ITN_TILE_STK_DISTRICT_REJECTED",
-        "valuePath": "iss_district_rej",
-        "valueType": "NUMBER",
-        "descriptionParams": {},
-        "colorRules": {
-          "type": "range",
-          "valuePath": "iss_district_rej",
           "ranges": [
             {
               "gt": 0,
@@ -8078,6 +8075,12 @@
           },
           {
             "ret_phu": "add(add(ret_phu_acc, ret_phu_transit), ret_phu_rej)"
+          },
+          {
+            "iss_district_rcv": "add(iss_district_rcv_actual, iss_district_rcv_full)"
+          },
+          {
+            "iss_district_rcv_pct": "multiply(divide(add(iss_district_rcv_actual, iss_district_rcv_full), add(add(iss_district_acc, iss_district_transit), iss_district_rej)), 100)"
           }
         ]
       }
@@ -8131,14 +8134,27 @@
           "iss_phu_pct": "all.buckets.all.iss_phu_pct.value",
           "iss_dp_pct": "all.buckets.all.iss_dp_pct.value"
         }
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "si-stock-index-updated-v1",
+        "aggrQuery": "{\"size\":0,\"query\":{\"bool\":{\"filter\":[]}},\"aggs\":{\"iss_phu_rcv\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Warehouse\"}}]}},\"aggs\":{\"actual\":{\"filter\":{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}},\"full\":{\"filter\":{\"bool\":{\"must_not\":[{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}",
+        "key": "phu_received",
+        "transformData": "linearAggregation",
+        "select": {
+          "iss_phu_rcv_actual": "iss_phu_rcv.actual.q.value",
+          "iss_phu_rcv_full": "iss_phu_rcv.full.q.value"
+        }
       }
     ],
     "aggregationPaths": [
       "iss_phu",
       "iss_phu_acc",
-      "iss_phu_pct",
+      "iss_phu_rcv",
+      "iss_phu_rcv_pct",
       "iss_phu_transit",
-      "iss_phu_rej",
       "ret_dp",
       "ret_dp_acc",
       "ret_dp_transit",
@@ -8159,10 +8175,10 @@
       {
         "id": "stk_phu_accepted",
         "labelKey": "DSS_SI_ITN_TILE_STK_PHU_ACCEPTED",
-        "valuePath": "iss_phu_acc",
+        "valuePath": "iss_phu_rcv",
         "valueType": "NUMBER",
         "descriptionParams": {
-          "pct": "iss_phu_pct"
+          "pct": "iss_phu_rcv_pct"
         },
         "colorRules": {
           "type": "constant",
@@ -8178,27 +8194,6 @@
         "colorRules": {
           "type": "range",
           "valuePath": "iss_phu_transit",
-          "ranges": [
-            {
-              "gt": 0,
-              "color": "#C84C0E"
-            },
-            {
-              "lte": 0,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "stk_phu_rejected",
-        "labelKey": "DSS_SI_ITN_TILE_STK_PHU_REJECTED",
-        "valuePath": "iss_phu_rej",
-        "valueType": "NUMBER",
-        "descriptionParams": {},
-        "colorRules": {
-          "type": "range",
-          "valuePath": "iss_phu_rej",
           "ranges": [
             {
               "gt": 0,
@@ -8250,6 +8245,12 @@
           },
           {
             "ret_dp": "add(add(ret_dp_acc, ret_dp_transit), ret_dp_rej)"
+          },
+          {
+            "iss_phu_rcv": "add(iss_phu_rcv_actual, iss_phu_rcv_full)"
+          },
+          {
+            "iss_phu_rcv_pct": "multiply(divide(add(iss_phu_rcv_actual, iss_phu_rcv_full), add(add(iss_phu_acc, iss_phu_transit), iss_phu_rej)), 100)"
           }
         ]
       }
@@ -8310,7 +8311,6 @@
       "iss_dp_acc",
       "iss_dp_pct",
       "iss_dp_transit",
-      "iss_dp_rej",
       "ret_cdd",
       "ret_cdd_acc",
       "ret_cdd_transit",
@@ -8350,27 +8350,6 @@
         "colorRules": {
           "type": "range",
           "valuePath": "iss_dp_transit",
-          "ranges": [
-            {
-              "gt": 0,
-              "color": "#C84C0E"
-            },
-            {
-              "lte": 0,
-              "color": "#00703C"
-            }
-          ]
-        }
-      },
-      {
-        "id": "stk_dp_rejected",
-        "labelKey": "DSS_SI_ITN_TILE_STK_DP_REJECTED",
-        "valuePath": "iss_dp_rej",
-        "valueType": "NUMBER",
-        "descriptionParams": {},
-        "colorRules": {
-          "type": "range",
-          "valuePath": "iss_dp_rej",
           "ranges": [
             {
               "gt": 0,
