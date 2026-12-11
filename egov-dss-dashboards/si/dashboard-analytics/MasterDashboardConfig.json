@@ -1094,30 +1094,6 @@
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
-              "id": 4024,
-              "name": "DSS_SI_ITN_V_INV_LEG_DP",
-              "label": "DSS_SI_ITN_V_INV_LEG_DP",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "siItnStkLegDp",
-                  "name": "DSS_SI_ITN_STK_LEG_DP",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 6,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
               "id": 4025,
               "name": "DSS_SI_ITN_V_INV_LEG_CDD",
               "label": "DSS_SI_ITN_V_INV_LEG_CDD",
@@ -1138,7 +1114,7 @@
           ]
         },
         {
-          "row": 7,
+          "row": 6,
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
@@ -1162,7 +1138,7 @@
           ]
         },
         {
-          "row": 8,
+          "row": 7,
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
@@ -1186,7 +1162,7 @@
           ]
         },
         {
-          "row": 9,
+          "row": 8,
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
@@ -1238,7 +1214,7 @@
           ]
         },
         {
-          "row": 10,
+          "row": 9,
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
@@ -1262,7 +1238,7 @@
           ]
         },
         {
-          "row": 11,
+          "row": 10,
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
@@ -2950,30 +2926,6 @@
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
-              "id": 5025,
-              "name": "DSS_SI_ITN_V_INV_LEG_DP",
-              "label": "DSS_SI_ITN_V_INV_LEG_DP",
-              "vizType": "cards-list",
-              "noUnit": true,
-              "isCollapsible": false,
-              "charts": [
-                {
-                  "id": "siItnStkLegDp",
-                  "name": "DSS_SI_ITN_STK_LEG_DP",
-                  "code": "",
-                  "chartType": "metric",
-                  "filter": "",
-                  "headers": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "row": 6,
-          "name": "DSS_SI_ITN_TAB_INVENTORY",
-          "vizArray": [
-            {
               "id": 5026,
               "name": "DSS_SI_ITN_V_INV_LEG_CDD",
               "label": "DSS_SI_ITN_V_INV_LEG_CDD",
@@ -2994,7 +2946,7 @@
           ]
         },
         {
-          "row": 7,
+          "row": 6,
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
@@ -3018,7 +2970,7 @@
           ]
         },
         {
-          "row": 8,
+          "row": 7,
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
@@ -3042,7 +2994,7 @@
           ]
         },
         {
-          "row": 9,
+          "row": 8,
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
@@ -3094,7 +3046,7 @@
           ]
         },
         {
-          "row": 10,
+          "row": 9,
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
@@ -3118,7 +3070,7 @@
           ]
         },
         {
-          "row": 11,
+          "row": 10,
           "name": "DSS_SI_ITN_TAB_INVENTORY",
           "vizArray": [
             {
