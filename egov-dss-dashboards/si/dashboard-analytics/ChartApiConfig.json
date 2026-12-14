@@ -9000,9 +9000,10 @@
     "action": "",
     "aggregationPaths": [
       "Issued",
-      "Returns sent",
+      "Re-issued",
+      "Received",
       "In transit",
-      "Rejected",
+      "Returns sent",
       "Lost",
       "Damaged",
       "Excess",
@@ -9010,63 +9011,70 @@
       "Administered"
     ],
     "insight": {},
-    "_comment": "KPI LOG-06: stock sent from each area, by status, plus loss, damage and count adjustments (campaign to date)",
+    "_comment": "KPI LOG-06: PHU -> distributor stock flow in each area (stock report formulas): issued, re-issued, received, in transit, returns sent, loss, damage, count adjustments and administered (campaign to date)",
     "queries": [
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"terms\":{\"Data.additionalDetails.status.keyword\":[\"ACCEPTED\",\"IN_TRANSIT\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Issued\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId.keyword\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Issued\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"RETURNED\"}},{\"terms\":{\"Data.additionalDetails.status.keyword\":[\"ACCEPTED\",\"IN_TRANSIT\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Returns sent\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId.keyword\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Re-issued\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "si-stock-index-updated-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Warehouse\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Received actual\":{\"filter\":{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}},\"Received full\":{\"filter\":{\"bool\":{\"must_not\":[{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}},\"Received\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"Received actual>q\",\"f\":\"Received full>q\"},\"script\":\"params.a + params.f\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.stockEntryType.keyword\":[\"ISSUED\",\"RETURNED\"]}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"IN_TRANSIT\"}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"In transit\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"IN_TRANSIT\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"In transit\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.stockEntryType.keyword\":[\"ISSUED\",\"RETURNED\"]}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"REJECTED\"}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Rejected\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"RETURNED\"}},{\"terms\":{\"Data.additionalDetails.status.keyword\":[\"ACCEPTED\",\"IN_TRANSIT\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId.keyword\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Returns sent\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "si-stock-index-updated-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId.keyword\"}},{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"LOSS\"}},{\"term\":{\"Data.additionalDetails.discrepancyReason.keyword\":\"STOCK_LOSS\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Lost whole\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalQuantityReceived\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}},\"Lost part\":{\"filter\":{\"exists\":{\"field\":\"Data.additionalDetails.originalQuantityReceived\"}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}},\"Lost\":{\"bucket_script\":{\"buckets_path\":{\"w\":\"Lost whole>q\",\"p\":\"Lost part>q\"},\"script\":\"params.w + params.p\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "si-stock-index-updated-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId.keyword\"}},{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"DAMAGED\"}},{\"term\":{\"Data.additionalDetails.discrepancyReason.keyword\":\"STOCK_DAMAGE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Damaged whole\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalQuantityReceived\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}},\"Damaged part\":{\"filter\":{\"exists\":{\"field\":\"Data.additionalDetails.originalQuantityReceived\"}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}},\"Damaged\":{\"bucket_script\":{\"buckets_path\":{\"w\":\"Damaged whole>q\",\"p\":\"Damaged part>q\"},\"script\":\"params.w + params.p\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"LOSS\"}},{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.status.keyword\":\"REJECTED\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Lost\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"EXCESS\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Excess\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"DAMAGED\"}},{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.status.keyword\":\"REJECTED\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Damaged\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"EXCESS\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Excess\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"LESS\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Less\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"LESS\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.district.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Less\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
@@ -9193,9 +9201,10 @@
     "action": "",
     "aggregationPaths": [
       "Issued",
-      "Returns sent",
+      "Re-issued",
+      "Received",
       "In transit",
-      "Rejected",
+      "Returns sent",
       "Lost",
       "Damaged",
       "Excess",
@@ -9203,63 +9212,70 @@
       "Administered"
     ],
     "insight": {},
-    "_comment": "KPI LOG-06: stock sent from each area, by status, plus loss, damage and count adjustments (campaign to date)",
+    "_comment": "KPI LOG-06: PHU -> distributor stock flow in each area (stock report formulas): issued, re-issued, received, in transit, returns sent, loss, damage, count adjustments and administered (campaign to date)",
     "queries": [
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"terms\":{\"Data.additionalDetails.status.keyword\":[\"ACCEPTED\",\"IN_TRANSIT\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Issued\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId.keyword\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Issued\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"RETURNED\"}},{\"terms\":{\"Data.additionalDetails.status.keyword\":[\"ACCEPTED\",\"IN_TRANSIT\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Returns sent\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId.keyword\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Re-issued\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "si-stock-index-updated-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Warehouse\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Received actual\":{\"filter\":{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}},\"Received full\":{\"filter\":{\"bool\":{\"must_not\":[{\"range\":{\"Data.additionalDetails.actualQuantityReceived\":{\"gt\":0}}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}},\"Received\":{\"bucket_script\":{\"buckets_path\":{\"a\":\"Received actual>q\",\"f\":\"Received full>q\"},\"script\":\"params.a + params.f\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.stockEntryType.keyword\":[\"ISSUED\",\"RETURNED\"]}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"IN_TRANSIT\"}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"In transit\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"ISSUED\"}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"IN_TRANSIT\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"In transit\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"terms\":{\"Data.additionalDetails.stockEntryType.keyword\":[\"ISSUED\",\"RETURNED\"]}},{\"term\":{\"Data.additionalDetails.status.keyword\":\"REJECTED\"}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Rejected\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"RETURNED\"}},{\"terms\":{\"Data.additionalDetails.status.keyword\":[\"ACCEPTED\",\"IN_TRANSIT\"]}},{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId.keyword\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Returns sent\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "si-stock-index-updated-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId.keyword\"}},{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"LOSS\"}},{\"term\":{\"Data.additionalDetails.discrepancyReason.keyword\":\"STOCK_LOSS\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Lost whole\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalQuantityReceived\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}},\"Lost part\":{\"filter\":{\"exists\":{\"field\":\"Data.additionalDetails.originalQuantityReceived\"}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}},\"Lost\":{\"bucket_script\":{\"buckets_path\":{\"w\":\"Lost whole>q\",\"p\":\"Lost part>q\"},\"script\":\"params.w + params.p\"}}}}}}}}"
+      },
+      {
+        "module": "COMMON",
+        "dateRefField": "",
+        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
+        "indexName": "si-stock-index-updated-v1",
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.status.keyword\":\"ACCEPTED\"}},{\"exists\":{\"field\":\"Data.additionalDetails.originalIssueClientReferenceId.keyword\"}},{\"term\":{\"Data.facilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"DAMAGED\"}},{\"term\":{\"Data.additionalDetails.discrepancyReason.keyword\":\"STOCK_DAMAGE\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Damaged whole\":{\"filter\":{\"bool\":{\"must_not\":[{\"exists\":{\"field\":\"Data.additionalDetails.originalQuantityReceived\"}}]}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}},\"Damaged part\":{\"filter\":{\"exists\":{\"field\":\"Data.additionalDetails.originalQuantityReceived\"}},\"aggs\":{\"q\":{\"sum\":{\"field\":\"Data.additionalDetails.actualQuantityReceived\"}}}},\"Damaged\":{\"bucket_script\":{\"buckets_path\":{\"w\":\"Damaged whole>q\",\"p\":\"Damaged part>q\"},\"script\":\"params.w + params.p\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"LOSS\"}},{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.status.keyword\":\"REJECTED\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Lost\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"EXCESS\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Excess\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
         "dateRefField": "",
         "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
         "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"DAMAGED\"}},{\"bool\":{\"must_not\":[{\"term\":{\"Data.additionalDetails.status.keyword\":\"REJECTED\"}}]}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Damaged\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"EXCESS\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Excess\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
-      },
-      {
-        "module": "COMMON",
-        "dateRefField": "",
-        "requestQueryMap": "{\"campaignNumber\":\"Data.campaignNumber.keyword\",\"projectTypeId\":\"Data.projectTypeId.keyword\",\"country\":\"Data.boundaryHierarchy.country.keyword\",\"province\":\"Data.boundaryHierarchy.province.keyword\",\"district\":\"Data.boundaryHierarchy.district.keyword\"}",
-        "indexName": "si-stock-index-v1",
-        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"LESS\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Less\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
+        "aggrQuery": "{\"aggs\":{\"F\":{\"filter\":{\"bool\":{\"filter\":[{\"term\":{\"Data.facilityType.keyword\":\"STAFF\"}},{\"term\":{\"Data.transactingFacilityType.keyword\":\"Warehouse\"}},{\"term\":{\"Data.additionalDetails.stockEntryType.keyword\":\"LESS\"}}]}},\"aggs\":{\"rows\":{\"terms\":{\"field\":\"Data.boundaryHierarchy.chiefdom.keyword\",\"size\":1000,\"order\":{\"_key\":\"asc\"}},\"aggs\":{\"Less\":{\"sum\":{\"field\":\"Data.physicalCount\"}}}}}}}}"
       },
       {
         "module": "COMMON",
