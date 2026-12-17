@@ -105,6 +105,31 @@
           "name": "DSS_SI_ITN_TAB_OVERVIEW",
           "vizArray": [
             {
+              "id": 3010,
+              "name": "DSS_ITN_V_L1_USER_SYNC",
+              "label": "DSS_ITN_V_L1_USER_SYNC",
+              "vizType": "cards-list",
+              "noUnit": true,
+              "isCollapsible": false,
+              "showHeader": "left",
+              "charts": [
+                {
+                  "id": "siItnL1SyncTiles",
+                  "name": "DSS_ITN_L1_SYNC_TILES",
+                  "code": "",
+                  "chartType": "metric",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
               "id": 3005,
               "name": "DSS_SI_ITN_V_COVERAGE_SUMMARY",
               "label": "DSS_SI_ITN_V_COVERAGE_SUMMARY",
@@ -346,6 +371,54 @@
                   "filter": "",
                   "headers": [],
                   "tabName": "SI_ITN_SERVED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
+              "id": 4064,
+              "name": "DSS_ITN_V_OV_HH_SIZE",
+              "label": "DSS_ITN_V_OV_HH_SIZE",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "siItnOvHhSizeByDistrict",
+                  "name": "DSS_ITN_OV_HH_SIZE_BY_DISTRICT",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
+              "id": 4063,
+              "name": "DSS_ITN_V_OV_SUMMARY",
+              "label": "DSS_ITN_V_OV_SUMMARY",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "siItnOvSummaryByDistrict",
+                  "name": "DSS_ITN_OV_SUMMARY_BY_DISTRICT",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": []
                 }
               ]
             }
@@ -1735,8 +1808,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnWfRegistrars",
-                  "name": "DSS_SI_ITN_WF_REGISTRARS",
+                  "id": "siItnWfRegByDistrict",
+                  "name": "DSS_SI_ITN_WF_REG_BY_DISTRICT",
                   "code": "",
                   "chartType": "table",
                   "filter": "",
@@ -1759,8 +1832,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnWfDistributors",
-                  "name": "DSS_SI_ITN_WF_DISTRIBUTORS",
+                  "id": "siItnWfDstByDistrict",
+                  "name": "DSS_SI_ITN_WF_DST_BY_DISTRICT",
                   "code": "",
                   "chartType": "table",
                   "filter": "",
@@ -2178,6 +2251,54 @@
                   "filter": "",
                   "headers": [],
                   "tabName": "SI_ITN_SERVED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
+              "id": 5064,
+              "name": "DSS_ITN_V_OV_HH_SIZE",
+              "label": "DSS_ITN_V_OV_HH_SIZE",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "siItnOvHhSizeByChiefdom",
+                  "name": "DSS_ITN_OV_HH_SIZE_BY_CHIEFDOM",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "name": "DSS_SI_ITN_TAB_OVERVIEW",
+          "vizArray": [
+            {
+              "id": 5063,
+              "name": "DSS_ITN_V_OV_SUMMARY",
+              "label": "DSS_ITN_V_OV_SUMMARY",
+              "vizType": "chart",
+              "noUnit": true,
+              "isCollapsible": false,
+              "charts": [
+                {
+                  "id": "siItnOvSummaryByChiefdom",
+                  "name": "DSS_ITN_OV_SUMMARY_BY_CHIEFDOM",
+                  "code": "",
+                  "chartType": "table",
+                  "filter": "",
+                  "headers": []
                 }
               ]
             }
@@ -3567,8 +3688,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnWfRegistrars",
-                  "name": "DSS_SI_ITN_WF_REGISTRARS",
+                  "id": "siItnWfRegByChiefdom",
+                  "name": "DSS_SI_ITN_WF_REG_BY_CHIEFDOM",
                   "code": "",
                   "chartType": "table",
                   "filter": "",
@@ -3591,8 +3712,8 @@
               "isCollapsible": false,
               "charts": [
                 {
-                  "id": "siItnWfDistributors",
-                  "name": "DSS_SI_ITN_WF_DISTRIBUTORS",
+                  "id": "siItnWfDstByChiefdom",
+                  "name": "DSS_SI_ITN_WF_DST_BY_CHIEFDOM",
                   "code": "",
                   "chartType": "table",
                   "filter": "",
